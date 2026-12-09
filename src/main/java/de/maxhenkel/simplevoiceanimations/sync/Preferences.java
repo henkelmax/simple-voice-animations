@@ -2,7 +2,6 @@ package de.maxhenkel.simplevoiceanimations.sync;
 
 import de.maxhenkel.simplevoiceanimations.config.ClientConfig;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.util.Mth;
 
 public class Preferences {
 
@@ -68,7 +67,7 @@ public class Preferences {
         if (!Float.isFinite(value)) {
             return fallback;
         }
-        return Mth.clamp(value, min, max);
+        return Math.clamp(value, min, max);
     }
 
 }

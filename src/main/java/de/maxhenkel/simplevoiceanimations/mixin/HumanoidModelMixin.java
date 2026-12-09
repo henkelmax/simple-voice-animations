@@ -34,7 +34,7 @@ public class HumanoidModelMixin {
         head.xScale = state.headXScale;
         head.yScale = state.headYScale;
         head.zScale = state.headZScale;
-        head.xRot = Mth.clamp(head.xRot + state.headXRot, -Mth.HALF_PI, Mth.HALF_PI);
+        head.xRot = Math.clamp(head.xRot + state.headXRot, -Mth.HALF_PI, Mth.HALF_PI);
         ((SplitHeadExtension) (Object) head).simplevoiceanimations$setSplitHead(state.splitHead, state.headSplitHeight, state.headSplitRotation, state.headSplitDistance);
         ((SplitHeadExtension) (Object) hat).simplevoiceanimations$setSplitHead(state.splitHead, state.headSplitHeight, state.headSplitRotation, state.headSplitDistance);
     }
