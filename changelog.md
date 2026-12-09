@@ -1,1 +1,1 @@
-- Fixed group audio not animated
+- Added Simplified Chinese translation
