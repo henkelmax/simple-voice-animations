@@ -1,5 +1,4 @@
 {
-  "modmenu.descriptionTranslation.simplevoiceanimations": "借助 Simple Voice Chat（简易语音聊天），为玩家头部添加说话动画。"
   "key.simplevoiceanimations.settings": "简易语音动画设置",
   "message.simplevoiceanimations.incompatible": "简易语音动画版本不兼容",
   "message.simplevoiceanimations.not_set_up": "你尚未设置头部动画。按 %s 进行配置",
