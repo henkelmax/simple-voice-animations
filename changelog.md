@@ -1,1 +1,1 @@
-- Updated to 26.4
+- Added Simplified Chinese translation
