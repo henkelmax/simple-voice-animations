@@ -37,12 +37,12 @@ public class PlayerPreviewWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         EntityRenderState renderState = extractPlayerRenderState();
         float centerX = (getX() + getRight()) / 2F;
         float centerY = (getY() + getBottom()) / 2F;
-        float xAngle = (float) Math.atan((centerX - mouseX) / 40F);
-        float yAngle = (float) Math.atan((centerY - mouseY) / 40F);
+        float xAngle = (float) Math.atan((centerX - graphics.mouseX()) / 40F);
+        float yAngle = (float) Math.atan((centerY - graphics.mouseY()) / 40F);
         Quaternionf rotation = new Quaternionf().rotateZ((float) Math.PI);
         Quaternionf cameraAngle = new Quaternionf().rotateX(yAngle * 20F * Mth.DEG_TO_RAD);
         rotation.mul(cameraAngle);

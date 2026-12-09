@@ -10,7 +10,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public class SplitHeightWidget extends AbstractWidget {
 
@@ -22,7 +21,7 @@ public class SplitHeightWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         PlayerFaceExtractor.extractRenderState(graphics, SkinUtils.getLocalPlayerSkin(), getX() + BAR_OVERHANG, getY(), getHeight());
         int barY = getY() + Math.round(getHeight() - SimpleVoiceAnimationsClient.CLIENT_CONFIG.getHeadSplitHeight() / HEAD_PIXELS * getHeight());
         graphics.fill(getX(), barY - 1, getRight(), barY + 1, isHovered() ? 0xFFFFFFFF : 0xFFAAAAAA);
@@ -41,7 +40,7 @@ public class SplitHeightWidget extends AbstractWidget {
     private void setSplitHeightFromMouse(double mouseY) {
         float splitHeight = (float) (getY() + getHeight() - mouseY) / getHeight() * HEAD_PIXELS;
         splitHeight = Math.round(splitHeight * 2F) / 2F;
-        SimpleVoiceAnimationsClient.CLIENT_CONFIG.setHeadSplitHeight(Mth.clamp(splitHeight, Preferences.MIN_SPLIT_HEIGHT, Preferences.MAX_SPLIT_HEIGHT));
+        SimpleVoiceAnimationsClient.CLIENT_CONFIG.setHeadSplitHeight(Math.clamp(splitHeight, Preferences.MIN_SPLIT_HEIGHT, Preferences.MAX_SPLIT_HEIGHT));
     }
 
     @Override

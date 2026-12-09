@@ -50,15 +50,15 @@ public class AnimationSettingsScreen extends Screen {
     }
 
     private void updateStyleWidgets(ClientConfig.HeadAnimationStyle style) {
-        intensitySliderWidget.visible = style != ClientConfig.HeadAnimationStyle.NONE;
-        splitHeightWidget.visible = style.hasSplit();
+        intensitySliderWidget.setVisible(style != ClientConfig.HeadAnimationStyle.NONE);
+        splitHeightWidget.setVisible(style.hasSplit());
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(font, title, width / 2, 12, -1);
-        if (splitHeightWidget.visible) {
+        if (splitHeightWidget.isVisible()) {
             graphics.centeredText(font, Component.translatable("gui.simplevoiceanimations.settings.split_height.description"), width / 2, splitHeightWidget.getY() - 12, 0xFFAAAAAA);
         }
     }
