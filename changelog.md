@@ -1,1 +1,1 @@
-- Added Simplified Chinese translation
+- Fix crash on servers
